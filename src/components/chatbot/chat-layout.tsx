@@ -1,9 +1,9 @@
 "use client";
 
 import { Bot, CircleUser, Send } from 'lucide-react';
-import { useActionState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getChatbotResponse } from '@/lib/actions';
-import { useEffect, useRef, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

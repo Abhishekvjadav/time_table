@@ -1,7 +1,8 @@
 "use client";
 
 import { AlertCircle, Bot } from "lucide-react";
-import { useActionState, useFormStatus } from "react-dom";
+import { useActionState, useEffect, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { getConflictResolution } from "@/lib/actions";
 
 import {
@@ -22,7 +23,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useEffect, useState } from "react";
 
 type Conflict = {
   id: string;
