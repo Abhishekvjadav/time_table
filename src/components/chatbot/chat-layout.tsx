@@ -1,7 +1,7 @@
 "use client";
 
 import { Bot, CircleUser, Send } from 'lucide-react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { getChatbotResponse } from '@/lib/actions';
 import { useEffect, useRef, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -35,7 +35,7 @@ function SubmitButton() {
 export function ChatLayout() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [query, setQuery] = useState('');
-    const [state, formAction] = useFormState(getChatbotResponse, null);
+    const [state, formAction] = useActionState(getChatbotResponse, null);
     const formRef = useRef<HTMLFormElement>(null);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
 

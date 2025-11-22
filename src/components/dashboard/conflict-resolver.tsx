@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, Bot } from "lucide-react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react-dom";
 import { getConflictResolution } from "@/lib/actions";
 
 import {
@@ -41,7 +41,7 @@ function SubmitButton() {
 }
 
 export default function ConflictResolver({ conflict }: { conflict: Conflict }) {
-  const [state, formAction] = useFormState(getConflictResolution, null);
+  const [state, formAction] = useActionState(getConflictResolution, null);
   const [isDialogOpen, setDialogOpen] = useState(false);
   
   useEffect(() => {
