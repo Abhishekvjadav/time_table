@@ -35,7 +35,7 @@ function SubmitButton() {
 export function ChatLayout() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [query, setQuery] = useState('');
-    const [state, formAction] = useActionState(getChatbotResponse, null);
+    const [state, formAction, isPending] = useActionState(getChatbotResponse, null);
     const formRef = useRef<HTMLFormElement>(null);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -119,6 +119,7 @@ export function ChatLayout() {
                         onChange={e => setQuery(e.target.value)}
                         className="flex-1"
                         autoComplete="off"
+                        disabled={isPending}
                     />
                     <SubmitButton />
                 </form>

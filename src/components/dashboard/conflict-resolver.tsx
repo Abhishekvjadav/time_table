@@ -41,7 +41,7 @@ function SubmitButton() {
 }
 
 export default function ConflictResolver({ conflict }: { conflict: Conflict }) {
-  const [state, formAction] = useActionState(getConflictResolution, null);
+  const [state, formAction, isPending] = useActionState(getConflictResolution, null);
   const [isDialogOpen, setDialogOpen] = useState(false);
   
   useEffect(() => {
